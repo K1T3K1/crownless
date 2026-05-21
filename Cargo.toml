@@ -1,0 +1,128 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/crownless-core",
+    "crates/crownless-proto",
+    "crates/crownless-transport",
+    "crates/crownless-broker",
+    "crates/crownless-storage",
+    "crates/crownless-cluster",
+    "crates/crownless-auth",
+    "crates/crownless-api",
+    "crates/crownless-metrics",
+    "crates/crownless-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Crownless Contributors"]
+license = "Apache-2.0"
+repository = "https://github.com/crownless/crownless"
+rust-version = "1.78"
+
+# Shared dependency versions — all crates inherit from here
+[workspace.dependencies]
+# Core async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-uring = { version = "0.5" }
+
+# Networking & TLS
+socket2 = { version = "0.5", features = ["all"] }
+rustls = { version = "0.23" }
+tokio-rustls = { version = "0.26" }
+rcgen = { version = "0.13" }
+
+# HTTP management API
+axum = { version = "0.7" }
+tower = { version = "0.4" }
+tower-http = { version = "0.5", features = ["trace", "cors"] }
+hyper = { version = "1" }
+
+# Buffer management (zero-copy)
+bytes = "1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# Lock-free data structures
+crossbeam-queue = "0.3"
+dashmap = "6"
+flume = "0.11"
+
+# Storage
+memmap2 = "0.9"
+
+# Consensus
+openraft = { version = "0.9", features = ["tokio-runtime"] }
+
+# Configuration
+figment = { version = "0.10", features = ["toml", "env"] }
+
+# CLI
+clap = { version = "4", features = ["derive", "env"] }
+
+# Logging & tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Metrics & observability
+prometheus-client = "0.22"
+opentelemetry = "0.23"
+opentelemetry-otlp = "0.16"
+opentelemetry_sdk = "0.23"
+
+# SIMD string processing
+simdutf8 = "0.1"
+
+# Fast hashing (non-crypto)
+ahash = "0.8"
+
+# Allocator (pick one via feature flag)
+tikv-jemallocator = { version = "0.6" }
+mimalloc = { version = "0.1" }
+
+# Auth & crypto
+jsonwebtoken = "9"
+ring = "0.17"
+
+# Errors
+thiserror = "1"
+anyhow = "1"
+
+# Async utilities
+futures = "0.3"
+async-trait = "0.1"
+pin-project = "1"
+
+# Testing & benchmarks
+criterion = { version = "0.5", features = ["async_tokio"] }
+
+# Internal workspace crates
+crownless-core = { path = "crates/crownless-core" }
+crownless-proto = { path = "crates/crownless-proto" }
+crownless-transport = { path = "crates/crownless-transport" }
+crownless-broker = { path = "crates/crownless-broker" }
+crownless-storage = { path = "crates/crownless-storage" }
+crownless-cluster = { path = "crates/crownless-cluster" }
+crownless-auth = { path = "crates/crownless-auth" }
+crownless-api = { path = "crates/crownless-api" }
+crownless-metrics = { path = "crates/crownless-metrics" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[profile.release-debug]
+inherits = "release"
+strip = "none"
+debug = 1
+
+[profile.bench]
+inherits = "release"
+debug = 1

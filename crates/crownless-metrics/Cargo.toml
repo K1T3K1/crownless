@@ -1,0 +1,16 @@
+[package]
+name = "crownless-metrics"
+description = "Prometheus metrics registry, OpenTelemetry tracing and structured logging"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+crownless-core.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+prometheus-client.workspace = true
+opentelemetry.workspace = true
+opentelemetry-otlp.workspace = true
+opentelemetry_sdk.workspace = true

@@ -1,0 +1,30 @@
+[package]
+name = "crownless-transport"
+description = "TCP/TLS acceptor, connection lifecycle, io_uring I/O, and buffer pools"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+crownless-core.workspace = true
+crownless-proto.workspace = true
+crownless-auth.workspace = true
+crownless-metrics.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+rustls.workspace = true
+socket2.workspace = true
+bytes.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+pin-project.workspace = true
+flume.workspace = true
+
+[features]
+io-uring = ["dep:tokio-uring"]
+
+[dependencies.tokio-uring]
+workspace = true
+optional = true

@@ -1,0 +1,24 @@
+[build]
+# Use the fastest linker available; mold on Linux, lld as fallback
+# Install mold: apt install mold
+# linker = "clang"
+# rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
+[target.x86_64-unknown-linux-gnu]
+rustflags = [
+    "-C", "target-cpu=native",
+    "-C", "target-feature=+avx2,+bmi1,+bmi2,+popcnt",
+]
+
+[target.aarch64-unknown-linux-gnu]
+rustflags = [
+    "-C", "target-cpu=native",
+    # Enable ARM NEON + crypto extensions (Graviton3/4, Apple M-series)
+    "-C", "target-feature=+neon,+aes,+sha2,+sha3",
+]
+
+# Cross-compilation shortcuts
+[alias]
+build-arm = "build --target aarch64-unknown-linux-gnu --release"
+build-x86 = "build --target x86_64-unknown-linux-gnu --release"
+bench-fast = "bench --profile bench"

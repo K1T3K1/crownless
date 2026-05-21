@@ -1,0 +1,16 @@
+[package]
+name = "crownless-storage"
+description = "Write-ahead log, memory-mapped segments, B-tree index, pluggable backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+crownless-core.workspace = true
+tokio.workspace = true
+bytes.workspace = true
+memmap2.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+serde.workspace = true
+async-trait.workspace = true

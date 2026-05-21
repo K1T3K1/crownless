@@ -1,0 +1,13 @@
+[package]
+name = "crownless-proto"
+description = "AMQP 1.0 and AMQP 0-9-1 binary codec for the Crownless broker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+crownless-core.workspace = true
+bytes.workspace = true
+thiserror.workspace = true
+simdutf8.workspace = true
+tracing.workspace = true

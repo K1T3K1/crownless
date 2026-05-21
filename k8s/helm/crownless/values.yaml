@@ -1,0 +1,14 @@
+# TODO: full values — replicas, resource limits, persistence, TLS, auth, metrics
+replicaCount: 3
+image:
+  repository: crownless/crownless
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  amqpPort: 5672
+  amqpsPort: 5671
+  managementPort: 15672
+persistence:
+  enabled: true
+  storageClass: ""
+  size: 10Gi

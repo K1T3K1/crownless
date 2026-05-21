@@ -1,0 +1,42 @@
+[package]
+name = "crownless-server"
+description = "Main binary: CLI, config loading, and startup orchestration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "crownless"
+path = "src/main.rs"
+
+[dependencies]
+crownless-core.workspace = true
+crownless-proto.workspace = true
+crownless-transport.workspace = true
+crownless-broker.workspace = true
+crownless-storage.workspace = true
+crownless-cluster.workspace = true
+crownless-auth.workspace = true
+crownless-api.workspace = true
+crownless-metrics.workspace = true
+tokio.workspace = true
+clap.workspace = true
+figment.workspace = true
+toml.workspace = true
+serde.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+
+[features]
+io-uring = ["crownless-transport/io-uring"]
+jemalloc = ["dep:tikv-jemallocator"]
+mimalloc = ["dep:mimalloc"]
+
+[dependencies.tikv-jemallocator]
+workspace = true
+optional = true
+
+[dependencies.mimalloc]
+workspace = true
+optional = true

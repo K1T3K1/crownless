@@ -1,0 +1,13 @@
+[package]
+name = "crownless-core"
+description = "Core types, traits, errors, and message model for the Crownless AMQP broker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+bytes.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+ahash.workspace = true
+uuid = { version = "1", features = ["v4", "serde"] }
